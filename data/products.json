@@ -1,0 +1,50 @@
+[
+  {
+    "id": "temp_portfolio_001",
+    "title": "Modern Minimalist Portfolio",
+    "description": "A clean, modern, and beautiful minimalist portfolio template designed for designers, photographers, and creatives. Built with ultra-responsive HTML and CSS with dark mode support.",
+    "category": "portfolio",
+    "image": "assets/prod1.png",
+    "price": 19.99,
+    "payment_url": "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SAMPLE1",
+    "rating": 4.8,
+    "sales": 142,
+    "reviews": 0
+  },
+  {
+    "id": "temp_saas_002",
+    "title": "SaaS Launchpad Template",
+    "description": "High-converting landing page template designed specifically for modern SaaS products, digital startups, and marketing agencies. Includes testimonial sections, pricing tables, and beautiful smooth scroll animations.",
+    "category": "landing page",
+    "image": "assets/prod2.png",
+    "price": 29.99,
+    "payment_url": "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SAMPLE2",
+    "rating": 4.9,
+    "sales": 289,
+    "reviews": 0
+  },
+  {
+    "id": "temp_ecommerce_003",
+    "title": "Premium E-Commerce Platform",
+    "description": "A fully featured premium e-commerce HTML/CSS template featuring a clean product grid, shopping cart interface, verified review sections, and integrated payment gateway structures.",
+    "category": "e-commerce",
+    "image": "assets/prod3.png",
+    "price": 49.0,
+    "payment_url": "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SAMPLE3",
+    "rating": 4.7,
+    "sales": 94,
+    "reviews": 0
+  },
+  {
+    "id": "temp_studio_004",
+    "title": "Creative Studio Showcase",
+    "description": "Immersive grid-based portfolio theme for creative studios, developers, and visual artists. Featuring modern typography, custom slider animations, and lightweight glassmorphic layouts.",
+    "category": "portfolio",
+    "image": "assets/prod4.png",
+    "price": 24.99,
+    "payment_url": "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SAMPLE4",
+    "rating": 4.6,
+    "sales": 112,
+    "reviews": 0
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "_comment": "Tempio configuration. apiBase empty = pure static site (GitHub Pages ready). To enable accounts/orders/reviews, run the Flask app in /backend with your own keys and set apiBase to its URL, e.g. https://your-backend.onrender.com",
+  "apiBase": "",
+  "paypalClientId": "AdHQ7Mt37QOayssjAQf_2ehjaC9LOwt1n7but4LBV4dWEQ4RfN2N61pZ1-4ail4E5O2Fuwab7Z2K_jlC"
+}

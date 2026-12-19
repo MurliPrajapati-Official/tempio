@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings | Tempio</title>
+  <meta name="description"
+    content="Manage your Tempio account settings — order history, notifications, and wishlist preferences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link type="image/png" sizes="32x32" rel="icon" href="icons8-search-forma-thin-sharp-32.png">
+  <style>
+    /* ── SETTINGS PAGE LAYOUT ── */
+    .settings-hero {
+      background: linear-gradient(135deg, var(--clr-dark) 0%, rgba(65,67,27,0.88) 60%, rgba(174,183,132,0.4) 100%);
+      padding: 56px clamp(24px, 8vw, 120px) 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .settings-hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(174,183,132,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .settings-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 20%;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(174,183,132,0.14) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .settings-hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .settings-avatar-hero {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-mid) 0%, rgba(174,183,132,0.6) 100%);
+      border: 3px solid rgba(248,243,225,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--clr-dark);
+      flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .settings-hero-text h1 {
+      color: var(--clr-cream);
+      font-size: clamp(22px, 3vw, 32px);
+      margin-bottom: 6px;
+    }
+    .settings-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(174,183,132,0.22);
+      border: 1px solid rgba(174,183,132,0.40);
+      color: var(--clr-light);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+    }
+    .settings-hero-badge::before { content: '✦'; color: var(--clr-mid); }
+
+    /* ── MAIN DASHBOARD AREA ── */
+    .settings-dashboard {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: var(--space-6);
+      padding: 0 clamp(24px, 8vw, 120px);
+      margin-top: -40px;
+      position: relative;
+      z-index: 5;
+      padding-bottom: 80px;
+    }
+
+    /* ── SIDEBAR NAV ── */
+    .settings-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .settings-sidebar-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .settings-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--t-fast);
+      border-left: 3px solid transparent;
+      position: relative;
+    }
+    .settings-nav-item .nav-icon {
+      font-size: 18px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(174,183,132,0.10);
+      border: 1px solid rgba(174,183,132,0.18);
+      flex-shrink: 0;
+      transition: all var(--t-fast);
+    }
+    .settings-nav-item:hover {
+      color: var(--clr-dark);
+      background: rgba(174,183,132,0.07);
+      border-left-color: rgba(174,183,132,0.40);
+    }
+    .settings-nav-item:hover .nav-icon {
+      background: rgba(174,183,132,0.22);
+    }
+    .settings-nav-item.active {
+      color: var(--clr-dark);
+      font-weight: 700;
+      background: rgba(174,183,132,0.12);
+      border-left-color: var(--clr-mid);
+    }
+    .settings-nav-item.active .nav-icon {
+      background: var(--clr-mid);
+      border-color: var(--clr-dark);
+    }
+    .settings-nav-divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 0 20px;
+    }
+
+    /* Quick stats card in sidebar */
+    .settings-quick-stats {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-3);
+    }
+    .settings-quick-stats h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .qs-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 13px;
+    }
+    .qs-item:last-child { border-bottom: none; }
+    .qs-label { color: var(--text-muted); }
+    .qs-value { font-weight: 700; color: var(--clr-dark); font-family: var(--font-heading); }
+
+    /* ── CONTENT PANELS ── */
+    .settings-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+    .settings-panel {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: none;
+    }
+    .settings-panel.active { display: block; animation: fadeIn 0.35s ease; }
+
+    .panel-header {
+      padding: var(--space-4) var(--space-4) var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(174,183,132,0.06) 0%, transparent 60%);
+    }
+    .panel-header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(174,183,132,0.15);
+      border: 1px solid rgba(174,183,132,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .panel-header-text h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 2px;
+    }
+    .panel-header-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .panel-body {
+      padding: var(--space-4);
+    }
+
+    /* Order history items */
+    .order-list { display: flex; flex-direction: column; gap: 12px; }
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .order-item:hover { border-color: rgba(174,183,132,0.40); box-shadow: var(--shadow-xs); }
+    .order-id { font-family: monospace; font-size: 13px; color: var(--text-muted); }
+    .order-name { font-weight: 600; font-size: 14px; color: var(--clr-dark); }
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .order-badge.completed { background: rgba(174,183,132,0.22); color: var(--clr-dark); border: 1px solid rgba(174,183,132,0.35); }
+    .order-price { font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--clr-dark); }
+    .orders-cta-row { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+
+    /* Notification toggles */
+    .notif-list { display: flex; flex-direction: column; gap: 4px; }
+    .notif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .notif-row:last-child { border-bottom: none; }
+    .notif-info h4 { font-size: 15px; font-weight: 600; color: var(--clr-dark); margin-bottom: 2px; }
+    .notif-info p { font-size: 13px; color: var(--text-muted); margin: 0; }
+    /* Toggle switch */
+    .toggle-switch { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--color-border-strong);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background var(--t-smooth);
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      left: 3px; top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform var(--t-smooth);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--clr-mid); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+    /* Wishlist empty state */
+    .wishlist-empty {
+      text-align: center;
+      padding: var(--space-8) var(--space-4);
+      border: 2px dashed var(--color-border-strong);
+      border-radius: var(--radius-card);
+      background: rgba(174,183,132,0.04);
+    }
+    .wishlist-empty .empty-icon { font-size: 48px; margin-bottom: var(--space-2); }
+    .wishlist-empty h3 { font-size: 18px; margin-bottom: 8px; color: var(--clr-dark); }
+    .wishlist-empty p { font-size: 14px; color: var(--text-muted); margin-bottom: var(--space-3); }
+
+    /* Mobile filter toggle button */
+    .settings-mobile-nav-toggle {
+      display: none;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--clr-dark);
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Decorative corner elements in sidebar */
+    .decorative-block {
+      background: linear-gradient(135deg, var(--clr-dark) 0%, rgba(65,67,27,0.88) 100%);
+      border-radius: var(--radius-card);
+      padding: var(--space-3) var(--space-3) var(--space-4);
+      position: relative;
+      overflow: hidden;
+      color: var(--clr-cream);
+    }
+    .decorative-block::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(174,183,132,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .decorative-block h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--clr-cream); }
+    .decorative-block p { font-size: 12px; color: rgba(248,243,225,0.65); margin: 0 0 12px; }
+    .decorative-block .btn { font-size: 13px; padding: 8px 16px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .settings-dashboard {
+        grid-template-columns: 1fr;
+        margin-top: -24px;
+      }
+      .settings-sidebar { display: none; }
+      .settings-sidebar.open { display: flex; }
+      .settings-mobile-nav-toggle { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .settings-hero { padding-bottom: 60px; }
+      .settings-hero-inner { flex-direction: column; text-align: center; }
+      .order-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header" id="main-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Tempio<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="index.html" class="nav-link">Blog</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+      <div style="display: flex; gap: var(--space-2); align-items: center;">
+        <button class="btn btn-secondary search-toggle-btn"
+          style="padding: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-btn); border: 1.5px solid var(--color-border-strong);"
+          aria-label="Search">
+          <div id="search-lottie-icon" style="width: 28px; height: 28px;"></div>
+        </button>
+
+        <!-- USER AUTH / PROFILE -->
+        <div class="user-auth-wrapper" id="nav-user-container">
+          <button class="btn btn-secondary auth-toggle-btn" id="nav-login-btn">Log In</button>
+          <div class="user-profile-menu" id="nav-profile-menu" style="display: none;">
+            <button class="user-avatar-btn" id="user-avatar-btn">
+              <span class="avatar-initial" id="user-avatar-text">U</span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <div class="dropdown-header">
+                <p class="dd-name" id="dd-username">Username</p>
+                <p class="dd-email" id="dd-email">user@email.com</p>
+              </div>
+              <ul class="dropdown-links">
+                <li><a href="profile.html">Profile Info</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <hr>
+                <li><a href="#" id="logout-btn" style="color: #d9534f;">Log Out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-secondary cart-toggle-btn" style="padding: 10px;"><span
+            style="font-size: 18px;">🛒</span><span class="cart-text"> Cart <span class="cart-count" style="font-weight: bold">(0)</span></span></a>
+        <button class="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Settings Hero Banner -->
+  <div class="settings-hero">
+    <div class="settings-hero-inner">
+      <div class="settings-avatar-hero" id="settings-avatar-hero">U</div>
+      <div class="settings-hero-text">
+        <div class="settings-hero-badge">Tempio Member</div>
+        <h1 id="settings-hero-name">Account Settings</h1>
+        <p style="color: rgba(248,243,225,0.65); font-size: 14px; margin-top: 4px;">Manage your account preferences and activity.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Layout -->
+  <div class="settings-dashboard">
+
+    <!-- Mobile nav toggle -->
+    <button class="settings-mobile-nav-toggle" id="settings-mobile-nav-toggle" onclick="toggleSettingsMobileNav()">
+      <span id="mobile-nav-label">📦 Order History</span>
+      <span>▾</span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="settings-sidebar" id="settings-sidebar">
+      <div class="settings-sidebar-card">
+        <button class="settings-nav-item active" data-panel="orders" onclick="switchPanel(this, 'orders')">
+          <span class="nav-icon">📦</span> Order History
+        </button>
+        <div class="settings-nav-divider"></div>
+        <button class="settings-nav-item" data-panel="notifications" onclick="switchPanel(this, 'notifications')">
+          <span class="nav-icon">🔔</span> Notifications
+        </button>
+        <div class="settings-nav-divider"></div>
+        <button class="settings-nav-item" data-panel="wishlist" onclick="switchPanel(this, 'wishlist')">
+          <span class="nav-icon">❤️</span> Wishlist & Favorites
+        </button>
+        <div class="settings-nav-divider"></div>
+        <button class="settings-nav-item" data-panel="security" onclick="switchPanel(this, 'security')">
+          <span class="nav-icon">🔒</span> Security
+        </button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="settings-quick-stats">
+        <h4>Account Overview</h4>
+        <div class="qs-item">
+          <span class="qs-label">Total Orders</span>
+          <span class="qs-value">—</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-label">Wishlist Items</span>
+          <span class="qs-value">0</span>
+        </div>
+        <div class="qs-item">
+          <span class="qs-label">Downloads</span>
+          <span class="qs-value">—</span>
+        </div>
+      </div>
+
+      <!-- Decorative block -->
+      <div class="decorative-block">
+        <h4>🚀 Explore Templates</h4>
+        <p>Unlock endless possibilities specifically tailored for you.</p>
+        <a href="shop.html" class="btn btn-accent">Browse Shop</a>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <div class="settings-content">
+
+      <!-- ORDER HISTORY PANEL -->
+      <div class="settings-panel active" id="panel-orders">
+        <div class="panel-header">
+          <div class="panel-header-icon">📦</div>
+          <div class="panel-header-text">
+            <h2>Order History</h2>
+            <p>View your past purchases, invoices and download links.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="order-list" id="settings-orders-list">
+             <p style="text-align: center; color: var(--text-muted); padding: 12px;">Loading recent orders...</p>
+          </div>
+          <div class="orders-cta-row">
+            <a href="orders.html" class="btn btn-primary">View All Orders →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div class="settings-panel" id="panel-notifications">
+        <div class="panel-header">
+          <div class="panel-header-icon">🔔</div>
+          <div class="panel-header-text">
+            <h2>Notifications</h2>
+            <p>Customize which alerts you receive from Tempio.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="notif-list">
+            <div class="notif-row">
+              <div class="notif-info">
+                <h4>New Template Releases</h4>
+                <p>Get notified when new templates are added to the shop.</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-setting-notifications" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WISHLIST PANEL -->
+      <div class="settings-panel" id="panel-wishlist">
+        <div class="panel-header">
+          <div class="panel-header-icon">❤️</div>
+          <div class="panel-header-text">
+            <h2>Wishlist & Favorites</h2>
+            <p>Templates you've saved to purchase later.</p>
+          </div>
+        </div>
+        <div class="panel-body" id="settings-wishlist-container">
+          <div class="wishlist-empty">
+            <div class="empty-icon">💝</div>
+            <h3>Your wishlist is empty</h3>
+            <p>Browse our shop and save templates you love — they'll appear here for easy access.</p>
+            <a href="shop.html" class="btn btn-primary">Browse Templates →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY PANEL -->
+      <div class="settings-panel" id="panel-security">
+        <div class="panel-header">
+          <div class="panel-header-icon">🔒</div>
+          <div class="panel-header-text">
+            <h2>Security</h2>
+            <p>Manage your account security and login preferences.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <div style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-btn); background: var(--color-bg);">
+              <h4 style="font-size: 15px; margin-bottom: 4px;">🔑 Password</h4>
+              <p style="font-size: 13px; margin: 0 0 12px;">Last changed: Never</p>
+              <button class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;" onclick="alert('Password reset email sent!')">Change Password</button>
+            </div>
+            <div style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-btn); background: var(--color-bg);">
+              <h4 style="font-size: 15px; margin-bottom: 4px;">📱 Two-Factor Authentication</h4>
+              <p style="font-size: 13px; margin: 0 0 12px; color: var(--text-muted);">Add an extra layer of security to your account.</p>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span style="font-size: 13px; color: var(--text-muted);">Status: <strong style="color: #d9534f;">Disabled</strong></span>
+                <button class="btn btn-primary" style="font-size: 13px; padding: 8px 16px;" onclick="alert('2FA setup coming soon!')">Enable 2FA</button>
+              </div>
+            </div>
+            <div style="padding: var(--space-3); border: 1px solid rgba(217,83,79,0.28); border-radius: var(--radius-btn); background: rgba(217,83,79,0.04);">
+              <h4 style="font-size: 15px; margin-bottom: 4px; color: #d9534f;">⚠️ Danger Zone</h4>
+              <p style="font-size: 13px; margin: 0 0 12px; color: var(--text-muted);">Permanently delete your account and all associated data.</p>
+              <button class="btn" style="font-size: 13px; padding: 8px 16px; background: rgba(217,83,79,0.12); color: #d9534f; border: 1.5px solid rgba(217,83,79,0.30);" onclick="confirmDeleteAccount()">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom: 16px;">Tempio<span class="logo-dot">.</span></a>
+          <p style="font-size: 14px; max-width: 80%;">High-quality templates designed to save you time and elevate your
+            work.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Shop Templates</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#bestsellers">Bestsellers</a></li>
+            <li><a href="#">Free Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Licensing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Tempio. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Auth Modal -->
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-modal">
+      <button class="auth-close" id="auth-close">&times;</button>
+      <div class="auth-tabs" id="auth-tabs">
+        <button class="auth-tab active" data-target="login">Log In</button>
+        <button class="auth-tab" data-target="signup">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="form-login">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="login-email" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Log In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form class="auth-form" id="form-signup">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="signup-username" required>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" required>
+        </div>
+        <p class="auth-error" id="signup-error"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Search Overlay -->
+  <div class="global-search-overlay" id="global-search">
+    <div class="container">
+      <div class="search-header-inner">
+        <input type="text" id="global-search-input" placeholder="Search templates, business, marketing, popular..."
+          autocomplete="off" aria-label="Search templates">
+      </div>
+      <div class="search-results-wrapper">
+        <div class="search-results-grid" id="global-search-results">
+          <!-- Dynamic Results Here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart <span class="cart-count">(0)</span></h2>
+      <button class="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row grand"><span>Total</span><span id="cart-total">$0</span></div>
+      <button class="cart-checkout-btn">Checkout &rarr;</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function switchPanel(btn, panelId) {
+      // Update nav items
+      document.querySelectorAll('.settings-nav-item').forEach(n => n.classList.remove('active'));
+      btn.classList.add('active');
+      // Update panels
+      document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + panelId).classList.add('active');
+      // Update mobile label
+      document.getElementById('mobile-nav-label').textContent = btn.textContent.trim();
+      // Close sidebar on mobile
+      if (window.innerWidth <= 900) {
+        document.getElementById('settings-sidebar').classList.remove('open');
+      }
+    }
+    function toggleSettingsMobileNav() {
+      document.getElementById('settings-sidebar').classList.toggle('open');
+    }
+    // Settings actions and initializations
+    window.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('username') || '';
+      const userId = localStorage.getItem('user_id');
+      if (!userId) {
+          window.location.href = 'index.html'; // Require login
+      }
+      
+      const el = document.getElementById('settings-avatar-hero');
+      const nameEl = document.getElementById('settings-hero-name');
+      if (el && userName) el.textContent = userName.charAt(0).toUpperCase();
+      if (nameEl && userName) nameEl.textContent = userName + "'s Settings";
+      
+      const notifFlag = localStorage.getItem('get_notifications') !== 'no' && localStorage.getItem('get_notifications') !== '';
+      const togg = document.getElementById('toggle-setting-notifications');
+      if (togg) {
+          togg.checked = notifFlag;
+          togg.addEventListener('change', async (e) => {
+              try {
+                  const notifyBool = e.target.checked;
+                  const res = await fetch('/api/user/notifications', {
+                      method: 'POST',
+                      headers: {'Content-Type': 'application/json'},
+                      body: JSON.stringify({
+                          user_id: localStorage.getItem('user_id'),
+                          notify: notifyBool
+                      })
+                  });
+                  if (res.ok) {
+                      localStorage.setItem('get_notifications', notifyBool ? 'yes' : 'no');
+                  }
+              } catch (err) {
+                 console.error(err);
+              }
+          });
+      }
+      
+      // Load Orders dynamically
+      fetch('/api/orders/' + userId)
+          .then(r => r.json())
+          .then(orders => {
+              const ordersList = document.getElementById('settings-orders-list');
+              if (!ordersList) return;
+              if (!orders || orders.length === 0) {
+                  ordersList.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 12px;">No orders found.</p>';
+                  return;
+              }
+              // For simplicity in settings, we just list the IDs. We assume main orders page shows full details.
+              ordersList.innerHTML = orders.map(pid => `
+                <div class="order-item">
+                  <div>
+                    <div class="order-id">Item ID: ${pid}</div>
+                    <div class="order-name">Purchased Product</div>
+                  </div>
+                  <span class="order-badge completed">✓ Completed</span>
+                  <a href="product.html?id=${pid}" class="btn btn-secondary" style="padding: 8px 14px; font-size: 12px;">View</a>
+                </div>
+              `).join('');
+          });
+          
+      // Render Wishlist
+      window.renderSettingsWishlist();
+    });
+
+    window.renderSettingsWishlist = async function() {
+        const container = document.getElementById('settings-wishlist-container');
+        if(!container) return;
+        
+        let wList = [];
+        try {
+            const match = document.cookie.match(new RegExp('(^| )tempio_wishlist=([^;]+)'));
+            if (match) wList = JSON.parse(decodeURIComponent(match[2]));
+        } catch(e) {}
+        
+        if (wList.length === 0) {
+            container.innerHTML = `
+              <div class="wishlist-empty">
+                <div class="empty-icon">💝</div>
+                <h3>Your wishlist is empty</h3>
+                <p>Browse our shop and save templates you love — they'll appear here for easy access.</p>
+                <a href="shop.html" class="btn btn-primary">Browse Templates →</a>
+              </div>`;
+            return;
+        }
+        
+        // Fetch products mapping
+        const res = await fetch('/api/products');
+        const products = await res.json();
+        
+        const mapped = wList.map(id => products.find(p => p.id === id)).filter(Boolean);
+        if(mapped.length === 0) return;
+        
+        container.innerHTML = '<div class="settings-wishlist-grid" style="display: grid; gap: 16px;">' + mapped.map(p => `
+            <div style="display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-btn);">
+                <img src="${p.image}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;" alt="product">
+                <div style="flex: 1;">
+                    <strong style="display:block;">${p.title}</strong>
+                    <span style="color: var(--text-muted); font-size: 14px;">$${p.price}</span>
+                </div>
+                <button class="btn btn-secondary" onclick="toggleWishlist('${p.id}')" style="padding: 6px 12px;">Remove</button>
+                <a class="btn btn-primary" href="product.html?id=${p.id}" style="padding: 6px 12px;">View</a>
+            </div>
+        `).join('') + '</div>';
+    };
+
+    async function confirmDeleteAccount() {
+        if (confirm("Are you sure you want to permanently delete your account and clear all related data? This action is irreversible.")) {
+            try {
+                const res = await fetch('/api/auth/delete', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ user_id: localStorage.getItem('user_id') })
+                });
+                if (res.ok) {
+                    alert('Account deleted successfully.');
+                    localStorage.removeItem('user_id');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('email');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Failed to delete account.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error.');
+            }
+        }
+    }
+  </script>
+</body>
+
+</html>
